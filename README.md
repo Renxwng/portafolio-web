@@ -56,14 +56,114 @@ Cuando generes o modifiques código para este repositorio, sigue estas reglas:
 ## 7. Instrucciones para Ejecutar Localmente
 
 ### Prerrequisitos
-- Node.js (v18 o superior)
+- Node.js (`20.19.0` o superior; `22.12.0` o superior)
 - npm o pnpm
 
 ### Instalación
 ```bash
 # Clonar el repositorio
-git clone [https://github.com/Renxwng/portafolio-web.git](https://github.com/Renxwng/portafolio-web.git)
+git clone https://github.com/Renxwng/portafolio-web.git
 cd portafolio-web
 
 # Instalar dependencias
 npm install
+```
+
+### Ejecutar en desarrollo
+```bash
+npm run dev
+```
+
+Vite mostrará una URL local, normalmente `http://localhost:5173`. El servidor se reiniciará automáticamente al guardar cambios.
+
+### Validar y crear una compilación de producción
+```bash
+# Ejecutar el linter
+npm run lint
+
+# Crear la versión optimizada
+npm run build
+
+# Previsualizar la compilación localmente
+npm run preview
+```
+
+La compilación se genera en la carpeta `dist/`. Para abrirla en el navegador, usa la URL que muestra `npm run preview`, normalmente `http://localhost:4173`.
+
+> Nota: si instalas una dependencia nueva con `npm install`, vuelve a ejecutar `npm run build` antes de desplegar.
+
+## 8. Despliegue en Vercel
+
+### Despliegue desde GitHub
+
+1. Crea una cuenta o inicia sesión en [Vercel](https://vercel.com).
+2. Haz clic en **Add New... > Project**.
+3. Conecta tu cuenta de GitHub y selecciona `Renxwng/portafolio-web`.
+4. Deja activada la detección automática de Vite o configura manualmente:
+   - **Framework Preset:** `Vite`
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+   - **Install Command:** `npm install`
+5. Haz clic en **Deploy**.
+
+Vercel generará una URL de producción al finalizar el despliegue. Cada `git push` a la rama configurada iniciará automáticamente un despliegue nuevo.
+
+### Despliegue manual desde la terminal
+
+```bash
+npm install -g vercel
+vercel login
+vercel
+```
+
+Sigue las preguntas de Vercel para asociar el proyecto. Para subir directamente una versión de producción:
+
+```bash
+npm run build
+vercel --prod
+```
+
+### Variables de entorno
+
+Si después integras Web3Forms o EmailJS, agrega las claves necesarias desde:
+
+**Vercel Dashboard > Proyecto > Settings > Environment Variables**
+
+Luego selecciona los entornos correspondientes (`Production`, `Preview` y/o `Development`) y vuelve a desplegar el proyecto. Nunca subas claves privadas ni archivos `.env` con secretos a GitHub.
+
+
+## Calidad, Estándares y Seguridad
+
+El desarrollo de este portafolio se alinea de forma práctica con los siguientes estándares internacionales y medidas de mitigación de vulnerabilidades:
+
+### Estándares de Calidad Aplicados
+- **ISO/IEC 25010 (Calidad del producto de software):**
+  - *Usabilidad y responsividad:* Diseño *mobile-first* adaptable a móvil, tablet y escritorio sin scroll horizontal ni desbordes.
+  - *Eficiencia de desempeño:* Carga optimizada, uso de assets livianos (`.svg`, `.webp`) y mínimo JavaScript innecesario.
+  - *Mantenibilidad:* Código modular en `src/components/` y datos centralizados en `src/data/`, verificado con `oxlint` (`.oxlintrc.json`) y TypeScript (`tsconfig.json`).
+- **ISO/IEC 40500 / WCAG (Accesibilidad web):**
+  - HTML semántico (`<header>`, `<main>`, `<section>`, `<footer>`), buen contraste de color, atributos `alt` descriptivos en imágenes y navegación por teclado.
+- **IEEE 29119 / IEEE 29148 (Requisitos y QA):**
+  - Uso de este `README.md` como especificación base del proyecto y ejecución de checklist de pruebas (vistas responsivas, enlaces externos, descarga del CV y formulario) antes de publicar en Vercel.
+
+### Seguridad y Prevención de Vulnerabilidades
+- **Enlaces externos seguros (*Reverse Tabnabbing*):** Todo enlace externo con `target="_blank"` (cursos, certificaciones, repositorios) debe incluir `rel="noopener noreferrer"`.
+- **Prevención de XSS:** Evitar el uso de `dangerouslySetInnerHTML` y validar que las URLs externas comiencen con `https://`.
+- **Protección del formulario de contacto (Spam y Bots):**
+  - Incluir un campo oculto *honeypot* (o captcha ligero como Cloudflare Turnstile) para filtrar envíos automatizados.
+  - Validar los campos en el cliente antes del envío.
+- **Gestión de credenciales y variables de entorno:**
+  - Mantener el archivo `.env` incluido en `.gitignore` para evitar filtraciones en GitHub.
+  - En Vite, toda variable con prefijo `VITE_` es pública en el build final (`dist/`); **nunca** almacenar contraseñas ni claves privadas de servidor en el frontend.
+- **Privacidad de datos personales:**
+  - En la web y en `public/Renata__Antequiera_Rojas_CV.pdf`, publicar únicamente información profesional (ciudad/país, correo de contacto, LinkedIn/GitHub), evitando exponer RUT, dirección exacta o fecha de nacimiento completa.
+- **Auditoría de dependencias y transporte:**
+  - Revisar vulnerabilidades conocidas periódicamente ejecutando `npm audit`.
+  - Vercel sirve el sitio automáticamente bajo **HTTPS**, protegiendo los datos en tránsito.
+
+### Checklist de Calidad antes de hacer `git push` a `main`
+- [ ] Probar visualización en `375px` (móvil), `768px` (tablet), `1024px` y `1440px` (escritorio) sin scroll horizontal.
+- [ ] Verificar que todos los enlaces externos abran correctamente con `rel="noopener noreferrer"`.
+- [ ] Confirmar la descarga de `public/Renata__Antequiera_Rojas_CV.pdf`.
+- [ ] Ejecutar `npm run build` y `npm audit` sin errores críticos.
+> El directorio `dist/` y los archivos `.env` se excluyen de Git. Vercel genera `dist/` durante la compilación; puedes compartir una plantilla sin secretos mediante `.env.example`.
