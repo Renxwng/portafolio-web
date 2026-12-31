@@ -14,7 +14,7 @@ export function Hero() {
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-7 text-[#4A6783] sm:text-lg">{profile.tagline}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href={profile.cvUrl} download="Renata__Antequiera_Rojas_CV.pdf" className="flex min-h-11 items-center gap-2 rounded-lg bg-[#2563EB] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1D4ED8]">
+          <a href={profile.cvUrl} download="Renata_Antequiera_Rojas_cv.pdf" className="flex min-h-11 items-center gap-2 rounded-lg bg-[#2563EB] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1D4ED8]">
             <Download size={18} /> Descargar CV
           </a>
           <a href={profile.github} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 rounded-lg border border-[#C6D9EA] px-5 text-sm font-semibold text-[#17324D] transition hover:border-[#2563EB]">

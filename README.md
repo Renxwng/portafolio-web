@@ -156,7 +156,7 @@ El desarrollo de este portafolio se alinea de forma práctica con los siguientes
   - Mantener el archivo `.env` incluido en `.gitignore` para evitar filtraciones en GitHub.
   - En Vite, toda variable con prefijo `VITE_` es pública en el build final (`dist/`); **nunca** almacenar contraseñas ni claves privadas de servidor en el frontend.
 - **Privacidad de datos personales:**
-  - En la web y en `public/Renata__Antequiera_Rojas_CV.pdf`, publicar únicamente información profesional (ciudad/país, correo de contacto, LinkedIn/GitHub), evitando exponer RUT, dirección exacta o fecha de nacimiento completa.
+  - En la web y en `public/Renata_Antequiera_Rojas_cv.pdf`, publicar únicamente información profesional (ciudad/país, correo de contacto, LinkedIn/GitHub), evitando exponer RUT, dirección exacta o fecha de nacimiento completa.
 - **Auditoría de dependencias y transporte:**
   - Revisar vulnerabilidades conocidas periódicamente ejecutando `npm audit`.
   - Vercel sirve el sitio automáticamente bajo **HTTPS**, protegiendo los datos en tránsito.
@@ -164,6 +164,6 @@ El desarrollo de este portafolio se alinea de forma práctica con los siguientes
 ### Checklist de Calidad antes de hacer `git push` a `main`
 - [ ] Probar visualización en `375px` (móvil), `768px` (tablet), `1024px` y `1440px` (escritorio) sin scroll horizontal.
 - [ ] Verificar que todos los enlaces externos abran correctamente con `rel="noopener noreferrer"`.
-- [ ] Confirmar la descarga de `public/Renata__Antequiera_Rojas_CV.pdf`.
+- [ ] Confirmar la descarga de `public/Renata_Antequiera_Rojas_cv.pdf`.
 - [ ] Ejecutar `npm run build` y `npm audit` sin errores críticos.
 > El directorio `dist/` y los archivos `.env` se excluyen de Git. Vercel genera `dist/` durante la compilación; puedes compartir una plantilla sin secretos mediante `.env.example`.

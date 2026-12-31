@@ -25,7 +25,7 @@ export const portfolioData = {
     location: 'Peñalolén, Santiago',
     github: 'https://github.com/Renxwng',
     linkedin: 'https://www.linkedin.com/in/renata-antequiera-rojas/',
-    cvUrl: '/Renata__Antequiera_Rojas_CV.pdf',
+    cvUrl: '/Renata_Antequiera_Rojas_cv.pdf',
     phone: '+56 9 6422 3581',
   },
   about: [
@@ -60,8 +60,8 @@ export const portfolioData = {
     { name: 'Preparándose para su trayectoria como arquitecto profesional de la nube', institution: 'Google Cloud', year: 'Abril 2025', credential: 'Finalizado', url: 'https://www.skills.google/public_profiles/954ec43f-69d4-4da0-b806-950641c1ed08/badges/14602971' },
     { name: 'Aspectos básicos de Google Cloud: Infraestructura principal', institution: 'Google Cloud', year: 'Abril 2025', credential: 'Finalizado', url: 'https://www.skills.google/public_profiles/954ec43f-69d4-4da0-b806-950641c1ed08/badges/14678654' },
     { name: 'Taller Figma', institution: 'Desafío Latam', year: 'Abril 2025', credential: 'Finalizado', url: 'https://cursos.desafiolatam.com/certificates/lcazwszl0s' },
-    { name: 'CCNA: Fundamentos de Conmutación, Enrutamiento y Redes Inalámbricas', institution: 'Cisco', year: 'Noviembre 2025', credential: 'Finalizado', url: 'https://www.credly.com/badges/c4712728-2b85-4c51-bd6c-7b3955f9b5b8/public_url' },
     { name: 'Profesional en Diseño Empresarial', institution: 'IBM', year: 'Octubre 2025', credential: 'Finalizado', url: 'https://www.credly.com/badges/c942a1cc-c866-46ef-82bd-dfe258336cdf/public_url' },
+    { name: 'CCNA: Fundamentos de Conmutación, Enrutamiento y Redes Inalámbricas', institution: 'Cisco', year: 'Noviembre 2025', credential: 'Finalizado', url: 'https://www.credly.com/badges/c4712728-2b85-4c51-bd6c-7b3955f9b5b8/public_url' },
     { name: 'Fundamentos de Linux', institution: 'Cisco', year: 'Mayo 2026', credential: 'Finalizado', url: 'https://www.credly.com/badges/241ed8b2-77a0-4f66-a142-19be2fa54acd/public_url' },
   ] satisfies Certification[],
   projects: [] as Project[],
