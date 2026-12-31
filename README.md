@@ -9,7 +9,7 @@ Desarrollar un portafolio web profesional, responsivo y de alto rendimiento que 
 - **Iconografía y Animaciones:** Lucide React + Framer Motion (transiciones sutiles y respetuosas con `prefers-reduced-motion`).
 - **Gestión de Datos:** Archivo centralizado `src/data/portfolioData.ts` (o `.json`) para facilitar actualizaciones sin tocar la lógica de los componentes.
 - **Backend / Base de Datos:** No requerido (arquitectura JAMstack / estática).
-- **Formulario de Contacto:** Integración cliente-servidor mediante **Web3Forms** o **EmailJS** (con `mailto:` como respaldo) para envío directo de correos.
+- **Formulario de Contacto:** Usa `mailto:` para abrir un borrador en el cliente de correo de la persona visitante. El sitio no recibe ni almacena esos mensajes; la transmisión y conservación dependen del cliente y proveedor de correo. No se deben incluir datos sensibles.
 - **Despliegue:** **Vercel** (plan gratuito Hobby con CI/CD conectado a GitHub).
 
 ## 3. Estándares de Diseño Responsivo (Móvil, Tablet y Escritorio)
@@ -46,7 +46,7 @@ Cuando generes o modifiques código para este repositorio, sigue estas reglas:
 1. **Inicialización:** Crear proyecto con Vite + React + Tailwind.
 2. **Data Layer:** Poblar `src/data/portfolioData.ts` con la información real del CV.
 3. **Desarrollo Iterativo:** Construir y validar cada sección en orden (`Navbar` -> `Hero` -> `About` -> `Skills` -> `Education` -> `Certifications` -> `Projects` -> `Contact` -> `Footer`).
-4. **Integración de Contacto:** Configurar API Key / Service ID en variables de entorno (`.env`) para EmailJS o Web3Forms.
+4. **Contacto:** El formulario actual abre un borrador mediante `mailto:` y no requiere API keys. Si se reemplaza por EmailJS o Web3Forms, revisar primero el tratamiento y la retención de datos del proveedor y configurar sus credenciales según su documentación.
 5. **Pruebas Responsivas y QA:**
    - Probar en DevTools del navegador en los anchos `375px` (móvil), `768px` (tablet), `1024px` (laptop pequeña) y `1440px` (monitor).
    - Verificar que no exista scroll horizontal inesperado.
@@ -159,7 +159,7 @@ El desarrollo de este portafolio se alinea de forma práctica con los siguientes
   - En la web y en `public/Renata_Antequiera_Rojas_cv.pdf`, publicar únicamente información profesional (ciudad/país, correo de contacto, LinkedIn/GitHub), evitando exponer RUT, dirección exacta o fecha de nacimiento completa.
 - **Auditoría de dependencias y transporte:**
   - Revisar vulnerabilidades conocidas periódicamente ejecutando `npm audit`.
-  - Vercel sirve el sitio automáticamente bajo **HTTPS**, protegiendo los datos en tránsito.
+  - Vercel sirve el sitio bajo **HTTPS**, protegiendo la conexión entre el navegador y el sitio. Esto no garantiza la seguridad ni la privacidad del correo enviado después mediante `mailto:`.
 
 ### Checklist de Calidad antes de hacer `git push` a `main`
 - [ ] Probar visualización en `375px` (móvil), `768px` (tablet), `1024px` y `1440px` (escritorio) sin scroll horizontal.

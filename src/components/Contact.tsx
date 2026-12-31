@@ -49,6 +49,9 @@ export function Contact() {
               className="min-h-32 w-full resize-none overflow-hidden rounded-lg border border-[#C6D9EA] bg-white px-4 py-3 text-sm text-[#17324D] placeholder:text-[#7B92A8] focus:border-[#2563EB]"
             />
             <button type="submit" className="min-h-11 rounded-lg bg-[#2563EB] px-5 text-sm font-semibold text-white transition hover:bg-[#1D4ED8]">Enviar mensaje</button>
+            <p className="text-sm text-[#526A82]">
+              Se abrirá un borrador en tu cliente de correo. El envío y la conservación del mensaje dependen de tu proveedor; evita incluir datos sensibles.
+            </p>
             {status && <p className="text-sm text-[#2563EB]" role="status">{status}</p>}
           </form>
         </div>
